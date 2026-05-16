@@ -1,0 +1,6 @@
+component QuestionCard(text, index, total) {
+  div.qcard {
+    span.qmeta "Question {index} / {total}"
+    h2.qtext "{text}"
+  }
+}

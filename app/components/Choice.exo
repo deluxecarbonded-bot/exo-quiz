@@ -1,0 +1,7 @@
+component Choice(label, idx, selected, correct, revealed) {
+  button.choice(
+    class={revealed ? (idx == correct ? "right" : selected == idx ? "wrong" : "") : selected == idx ? "picked" : ""}
+  )
+    "{label}"
+    on click -> pick({idx})
+}

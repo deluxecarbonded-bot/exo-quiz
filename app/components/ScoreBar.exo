@@ -1,0 +1,6 @@
+component ScoreBar(score, total) {
+  div.sbar {
+    div.sbar-fill(style="width: {percent}%")
+    span.sbar-text "{score} / {total}"
+  }
+}

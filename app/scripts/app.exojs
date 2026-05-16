@@ -1,0 +1,30 @@
+state questions = [
+  { q: "What does .exo render to?",         a: ["DOM", "PDF", "WASM", "ASCII"], c: 0 },
+  { q: "How many languages are in Exo?",    a: ["3", "4", "5", "7"],            c: 2 },
+  { q: "Which DSL handles styling?",        a: [".exo", ".exocss", ".exojs", ".exouni"], c: 1 },
+  { q: "What's the size of the .exofont?",  a: ["3.4 KB", "34 KB", "340 B", "340 KB"],   c: 0 },
+  { q: "Built without which library?",      a: ["React", "Vite", "Tailwind", "All of the above"], c: 3 }
+]
+state qIndex   = 0
+state selected = -1
+state revealed = false
+state score    = 0
+
+computed current  = questions[qIndex]
+computed finished = qIndex >= questions.length
+computed percent  = score / questions.length * 100
+
+action pick(idx) {
+  if revealed { return }
+  selected = idx
+  revealed = true
+  if idx == current.c { score = score + 1 }
+}
+action next {
+  qIndex = qIndex + 1
+  selected = -1
+  revealed = false
+}
+action reset {
+  qIndex = 0  selected = -1  revealed = false  score = 0
+}

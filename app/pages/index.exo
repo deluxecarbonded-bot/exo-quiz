@@ -1,0 +1,22 @@
+@page "/" layout="main" title="Quiz" {
+  section.hero {
+    h1 "Quiz Time"
+    ScoreBar(score={score}, total={questions.length})
+  }
+
+  div.qbox(if={!finished}) {
+    QuestionCard(text={current.q}, index={qIndex + 1}, total={questions.length})
+    div.choices {
+      Choice(label={current.a[0]}, idx=0, selected={selected}, correct={current.c}, revealed={revealed})
+      Choice(label={current.a[1]}, idx=1, selected={selected}, correct={current.c}, revealed={revealed})
+      Choice(label={current.a[2]}, idx=2, selected={selected}, correct={current.c}, revealed={revealed})
+      Choice(label={current.a[3]}, idx=3, selected={selected}, correct={current.c}, revealed={revealed})
+    }
+    button.btn.primary(if={revealed}) "Next" on click -> next()
+  }
+
+  div.result(if={finished}) {
+    h2 "Final score: {score} / {questions.length}"
+    button.btn.primary "Play again" on click -> reset()
+  }
+}
